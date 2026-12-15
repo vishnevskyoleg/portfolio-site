@@ -28,7 +28,7 @@ window.LF_I18N = {
  "lead": {
   "kind": "lines",
   "en": "With over twenty years in the game, I’ve been creating digital products, brands, and joyful user experiences that people actually love to interact with.",
-  "ru": "Больше двадцати лет в деле я создаю<br>digital-продукты, бренды и радостный user experience, с которым людям действительно нравится взаимодействовать."
+  "ru": "Я делаю цифровые продукты, которыми хочется пользоваться. За двадцать с лишним лет я прошёл путь от дизайна и UX до разработки, AI-пайплайнов и запуска сложных решений."
  },
  "awards_h": {
   "kind": "chars",
@@ -120,9 +120,9 @@ window.LF_I18N = {
   "ru": [
    "Fashion",
    "AI",
-   "Культура",
-   "Спорт",
-   "Технологии"
+   "Culture",
+   "Sports",
+   "Technology"
   ]
  },
  "focus_h": {
@@ -141,12 +141,12 @@ window.LF_I18N = {
    "Development"
   ],
   "ru": [
-   "Продуктовые интерфейсы",
-   "Сайты для продуктов",
-   "Дизайн-системы",
-   "Айдентика",
-   "AI-решения",
-   "Разработка"
+   "Product Interfaces",
+   "Product Websites",
+   "Design Systems",
+   "Brand Identity",
+   "AI Solutions",
+   "Development"
   ]
  },
  "ai_h": {
@@ -168,13 +168,13 @@ window.LF_I18N = {
   ],
   "ru": [
    "Visual Design &amp; UX / UI",
-   "Разработка: iOS / Android / Desktop",
-   "Автоматизация пайплайнов",
-   "Графика и видео",
-   "Контент для соцсетей",
-   "Аватары и digital-персоны",
-   "Обучение и консалтинг",
-   "Интеграции в бизнес-процессы"
+   "Development: iOS / Android / Desktop",
+   "Pipeline Automation",
+   "Visuals &amp; Videos",
+   "Social Media Content",
+   "Avatars &amp; Digital Personas",
+   "Training &amp; Consulting",
+   "Business Integrations"
   ]
  },
  "ai_text": {
