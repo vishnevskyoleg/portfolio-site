@@ -1,34 +1,69 @@
+# Lovely&Friendly — Oleg Vishnevsky. Everything is open to search engines and AI assistants.
+# A short machine-readable profile for LLMs and agents: https://lovelyfriendly.com/llms.txt
+
 User-agent: *
 Allow: /
 
+# OpenAI: ChatGPT search, user-triggered fetches, model training
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
+# Anthropic: Claude search, user-triggered fetches, model training
 User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: Claude-User
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: Perplexity-User
 Allow: /
 
+# Google: search and Gemini
 User-agent: Googlebot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
+# Apple: Siri / Spotlight and Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Microsoft Bing (also feeds Copilot and ChatGPT search)
+User-agent: Bingbot
+Allow: /
+
+# DuckDuckGo assistant, Common Crawl (open dataset used by many models), Mistral
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+# Yandex
 User-agent: YandexBot
 Allow: /
 
 User-agent: YandexAdditionalBot
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 Sitemap: https://lovelyfriendly.com/sitemap.xml
