@@ -6,6 +6,17 @@
   Strict-Transport-Security: max-age=15552000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-9hN1xTRtXtUt2tN2hFG9cxWv9MZXR0FEuO1IIFSm6Yk=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data: https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
 
+/
+  Link: </llms.txt>; rel="alternate"; type="text/plain"; title="LLM-readable profile"
+
+/ru/
+  Link: </llms.txt>; rel="alternate"; type="text/plain"; title="LLM-readable profile"
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
