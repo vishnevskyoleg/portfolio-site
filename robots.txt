@@ -67,3 +67,4 @@ User-agent: YandexAdditionalBot
 Allow: /
 
 Sitemap: https://lovelyfriendly.com/sitemap.xml
+Sitemap: https://lovelyfriendly.com/glowrim/sitemap.xml

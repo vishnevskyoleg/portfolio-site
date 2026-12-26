@@ -1,49 +1,96 @@
-/* Google Analytics 4 with Consent Mode and a small consent plate.
-   The measurement ID comes from data-ga of this script tag (set in _pipeline/4_build_html.py); without it nothing happens.
-   Until the visitor answers, Google Analytics runs without cookies (consent "denied": cookieless pings only).
-   "Accept" turns analytics cookies on, "Decline" keeps them off; the answer is kept in this browser for a year.
-   Ads storage stays denied in every case: the site shows no ads. */
+/* Basic consent mode. Never queue events or request Google resources before opt-in. */
 (function () {
-  var me = document.currentScript, id = me && me.getAttribute('data-ga');
+  var id = document.currentScript && document.currentScript.dataset.ga;
   window.LFtrack = function () {};
   if (!id) return;
-  var KEY = 'lf-consent', answer = null;
-  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.t && Date.now() - o.t < 365 * 864e5) answer = o.v; } } catch (e) {}
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
-  gtag('consent', 'default', { analytics_storage: answer === 'yes' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
-  gtag('js', new Date());
-  gtag('config', id, { anonymize_ip: true });
-  var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(s);
-  window.LFtrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
-
-  if (answer) return;
-  var T = {
-    en: { text: 'Google Analytics cookies?', yes: 'Accept', no: 'Decline' },
-    ru: { text: 'Cookies для Google Analytics?', yes: 'Принять', no: 'Отклонить' }
+  var key = 'lf-consent', ttl = 180 * 86400000;
+  var disable = 'ga-disable-' + id, started = false;
+  var words = {
+    en: ['Allow Google Analytics cookies to measure visits and see which work people open?', 'Accept', 'Decline', 'Cookie settings', 'Withdraw consent'],
+    ru: ['Разрешить Google Analytics использовать куки, чтобы считать посещения и узнавать, какие работы открывают?', 'Принять', 'Отклонить', 'Настройки куки', 'Отозвать согласие']
   };
-  function lang() { return document.documentElement.lang === 'ru' ? 'ru' : 'en'; }
-  function build() {
-    var box = document.createElement('div'); box.className = 'consent'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Cookies');
-    var p = document.createElement('p'); p.className = 'consent__text';
-    var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'consent__btn consent__btn--yes';
-    var no = document.createElement('button'); no.type = 'button'; no.className = 'consent__btn';
-    function words() { var t = T[lang()]; p.textContent = t.text; yes.textContent = t.yes; no.textContent = t.no; box.lang = lang(); }
-    words();
-    var row = document.createElement('div'); row.className = 'consent__row'; row.appendChild(yes); row.appendChild(no);
-    box.appendChild(p); box.appendChild(row); document.body.appendChild(box);
-    requestAnimationFrame(function () { box.classList.add('is-on'); });
-    function done(v) {
-      try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
-      gtag('consent', 'update', { analytics_storage: v === 'yes' ? 'granted' : 'denied' });
-      box.classList.remove('is-on'); setTimeout(function () { box.remove(); }, 400);
-    }
-    yes.addEventListener('click', function () { done('yes'); });
-    no.addEventListener('click', function () { done('no'); });
-    /* the plate speaks the language the page is switched to */
-    new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  function read() {
+    try {
+      var data = JSON.parse(localStorage.getItem(key));
+      if (data && data.version === 2 && Date.now() - data.t >= 0 && Date.now() - data.t < ttl &&
+          (data.v === 'yes' || data.v === 'no')) return data.v;
+    } catch (_) {}
+    return null;
   }
-  if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  function expireCookies() {
+    var names = ['_ga', '_ga_' + id.slice(2)];
+    names.forEach(function (name) {
+      ['', '; Domain=' + location.hostname, '; Domain=lovelyfriendly.com'].forEach(function (domain) {
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + domain;
+      });
+    });
+  }
+  function enable() {
+    if (started) return;
+    started = true;
+    window[disable] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    gtag('js', new Date());
+    gtag('config', id, {cookie_expires: ttl / 1000, cookie_update: false, allow_google_signals:false, allow_ad_personalization_signals:false});
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(script);
+    window.LFtrack = function (name, params) { gtag('event', name, params || {}); };
+  }
+  var choice = read();
+  function element(tag, cls, parent) {
+    var el = document.createElement(tag);
+    el.className = cls;
+    if (tag === 'button') el.type = 'button';
+    parent.appendChild(el);
+    return el;
+  }
+  var box = element('aside', 'consent is-on', document.body);
+  var question = element('p', 'consent__text', box);
+  var row = element('div', 'consent__row', box);
+  var yes = element('button', 'consent__btn', row);
+  var no = element('button', 'consent__btn', row);
+  var settings = element('button', 'cookie-settings', document.body);
+  function translate() {
+    var t = words[document.documentElement.lang] || words.en;
+    box.setAttribute('aria-label', t[3]);
+    question.textContent = t[0];
+    yes.textContent = t[1];
+    no.textContent = t[2];
+    settings.textContent = choice === 'yes' ? t[4] : t[3];
+  }
+  function apply(value) {
+    choice = value;
+    box.hidden = !!choice;
+    settings.hidden = !choice;
+    translate();
+    if (value === 'yes') enable();
+    else {
+      window[disable] = true;
+      window.LFtrack = function () {};
+      expireCookies();
+      if (started) location.reload();
+    }
+  }
+  function save(value) {
+    try { localStorage.setItem(key, JSON.stringify({version:2, v:value, t:Date.now()})); } catch (_) {}
+    apply(value);
+    settings.focus({preventScroll:true});
+  }
+  yes.onclick = function () { save('yes'); };
+  no.onclick = function () { save('no'); };
+  settings.onclick = function () {
+    if (choice === 'yes') { save('no'); return; }
+    settings.hidden = true;
+    box.hidden = false;
+    yes.focus({preventScroll:true});
+  };
+  new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === key) apply(read()); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) apply(read()); });
+  apply(choice);
 })();

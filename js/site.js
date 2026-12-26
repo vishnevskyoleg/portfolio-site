@@ -212,6 +212,8 @@
     all('[data-i18n-attr]').forEach(function (n) {
       n.dataset.i18nAttr.split(',').forEach(function (pair) { var p = pair.split(':'); n.setAttribute(p[0].trim(), text(p[1].trim(), lg)); });
     });
+    var schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema && DICT.page_schema) schema.textContent = text('page_schema', lg);
     if (DICT.meta_title) document.title = text('meta_title', lg);
     if (pages && pages[lg]) all('link[rel="canonical"], meta[property="og:url"]').forEach(function (n) { n.setAttribute(n.tagName === 'LINK' ? 'href' : 'content', pages[lg]); });
     fitTitle();

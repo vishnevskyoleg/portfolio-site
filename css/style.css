@@ -669,27 +669,20 @@ html:not(.wants-3d):not(.is-3d) .figure-slot::before { background-image: url("..
 .zoom.is-inline { transition: opacity 0.18s ease, visibility 0s linear 0.18s; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5); pointer-events: auto; z-index: 4; }
 .zoom.is-inline.is-open { transition: opacity 0.12s ease, visibility 0s; }
 
-/* ---------- consent plate for Google Analytics (js/consent.js) ---------- */
-.consent { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30; max-width: min(380px, calc(100vw - 32px));
-  padding: 14px 16px 16px; background: var(--ink); color: var(--paper); border: 1px solid var(--hair); font-size: var(--fs-s); line-height: 1.35;
-  opacity: 0; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.4s var(--ease-out); }
-.consent.is-on { opacity: 1; transform: none; }
-.consent__text { margin: 0 0 12px; }
-.consent__row { display: flex; gap: 8px; }
-.consent__btn { min-height: 40px; padding: 0 16px; border: 1px solid var(--paper); border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
-.consent__btn--yes { background: var(--teal); border-color: var(--teal); color: var(--ink); }
-@media (hover: hover) { .consent__btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); } }
-
 /* ---------- v28 ---------- */
 /* the strip clips only sideways: a cover that grows or shrinks back shows whole, not cut to the height of the strip */
 @supports (overflow: clip) { .feed.is-live { overflow-x: clip; overflow-y: visible; } }
 /* no captions under the covers (Oleg, 2026-11-13): the title stays for screen readers in the label of the cover */
 .zoom-cap { display: none !important; }
-/* the consent plate as small as the rules allow: one line, the two answers equal */
-.consent { left: max(12px, env(safe-area-inset-left, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px);
-  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 999px; font-size: 12px; line-height: 1.2; }
-.consent__text { margin: 0; white-space: nowrap; }
-.consent__row { gap: 4px; flex: none; }
-.consent__btn, .consent__btn--yes { min-height: 28px; padding: 0 10px; font-size: 12px; background: none; border-color: var(--hair); color: var(--paper); }
-@media (hover: hover) { .consent__btn:hover, .consent__btn--yes:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); } }
-@media (max-width: 359px) { .consent__text { white-space: normal; } }
+/* Equal opt-in and opt-out controls, including narrow screens. */
+.consent, .cookie-settings {
+  position: fixed; z-index: 30; left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: min(330px, calc(100vw - 24px));
+  padding: 14px; color: var(--paper); background: var(--ink); border: 1px solid var(--muted);
+  border-radius: 16px; font: 400 14px/1.35 var(--font-text);
+}
+.consent__row { display: flex; gap: 8px; margin-top: 12px; }
+.consent__btn, .cookie-settings { min-height: 40px; border-radius: 24px; cursor: pointer; }
+.consent__btn { flex: 1; padding: 0 6px; border: 1px solid var(--paper); color: inherit; background: none; font: inherit; }
+.cookie-settings { width: auto; padding: 5px 12px; font-size: 12px; }
+.consent__btn:hover, .cookie-settings:hover { background: var(--paper); color: var(--ink); }

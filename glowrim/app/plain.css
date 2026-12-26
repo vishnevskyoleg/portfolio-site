@@ -1,0 +1,15 @@
+/* The film and its controls need JS. Keep the first scene in document flow. */
+body{max-width:48rem;margin:auto;padding:1rem clamp(1rem,5vw,3rem) 4rem;line-height:1.55;overflow-wrap:anywhere}
+.ui{position:static;justify-content:flex-end}
+.ui .sound,#final,.stage>canvas,.stage>.sc:not([data-s="01"]),.shade01,.word::before,.sc::after{display:none}
+#film .stage,#film [data-s="01"],#w01,#b01,.sub{position:static;contain:none;visibility:visible;height:auto;width:auto;overflow:visible;white-space:normal}
+#w01{font:700 clamp(2rem,11vw,5rem)/1.1 Inter,sans-serif;color:#ff555a;letter-spacing:-.05em}
+.sub{font:500 1.2rem/1.4 Inter,sans-serif;margin:1rem 0}
+.get .row{gap:.75rem}
+.get .row .btn{min-height:48px;padding:.75rem 1rem;font:600 1rem/1.4 Inter,sans-serif;white-space:normal}
+.get .row .btn.o{color:white;border:1px solid currentColor}
+.fine{font:400 .95rem/1.5 Inter,sans-serif;max-width:none;margin-top:1rem}
+
+#film #b01,#film .sub{max-width:none;width:100%}
+#film .fine a{display:inline-block;white-space:normal;padding-block:.6rem}
+#film .get .row{gap:.6rem;flex-wrap:wrap}#film #w01{font-size:clamp(2rem,11vw,5rem);translate:none}

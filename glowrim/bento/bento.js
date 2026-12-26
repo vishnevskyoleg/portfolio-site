@@ -20,10 +20,8 @@ for (const k of SIX) LAY[k] = { w: 362.198, h: 155.51, s: [[LAY[k][0], LAY[k][1]
 
 // Сколько слов в первой строке заголовка: переносы для каждого языка свои
 const BREAK = {
-  'features.asks_for_nothing': { ru: 1, en: 2 }, 'features.makes_way_for_zoom_teams': { ru: 1, en: 3 },
-  'features.off_without_a_ladder': { ru: 1, en: 2 }, 'features.calms_down_while_you_type': { ru: 2, en: 2 },
+  'features.off_without_a_ladder': { ru: 1, en: 2 }, 'features.calms_down_while_you_type': { ru: 1, en: 2 },
 };
-
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const ramp = (e, a, d) => smooth((e - a) / d);         // 0 → 1, начиная с секунды a, за d секунд
@@ -113,8 +111,8 @@ function html(t, lang) {
   const F = 'features.', M = 'menu.', D = 'desktop.';
   return `<div class="bento">
 <h2>${curve(String(t(F + 'christmas_lights_for_your_mac')).trim().split(/\s+/).join(' '), esc)}</h2>
-<div class="b-gets"><a class="b-get" href="${MAC}">${T('site.get_mac')}</a><a class="b-get" href="${WIN}">${T('site.get_win')}</a></div>
-${tile(1, `<div class="b-desk"></div><div class="b-win"><button class="b-send" type="button" tabindex="-1">${T(F + 'send')}</button><b>${T(D + '2026_results')}</b><i>${T(D + 'q4_revenue_184m_vs_20m')}</i></div>${g}<img class="b-cur" src="${A}cursor.svg" alt="">${shade}`, F + 'clicks_go_straight_through', F + 'branches_fade_under_your_cursor')}
+
+${tile(1, `<div class="b-desk"></div><div class="b-win"><button class="b-send" type="button" tabindex="-1">${T(F + 'send')}</button><b>${T(F + 'mail')}</b><i>${T(F + 'message')}</i></div>${g}<img class="b-cur" src="${A}cursor.svg" alt="">${shade}`, F + 'clicks_go_straight_through', F + 'branches_fade_under_your_cursor')}
 ${tile(6, `<div class="b-modes">${MODES.map((m, i) => `<span style="grid-row:${i + 1}">${T(F + m)}</span>`).join('')}<div class="b-lamps"><canvas></canvas></div></div>`, F + 'eight_light_patterns', F + 'festive_calms_down_on_its')}
 ${tile(3, `<div class="b-desk"></div><div class="b-call"><img class="b-face" src="${A}call.webp" alt=""><div class="b-ctl"><span><img src="${A}mic.svg" alt=""></span><span><img src="${A}cam.svg" alt=""></span><span><img src="${A}end.svg" alt=""></span></div><div class="b-you">${T(F + 'you')}</div></div>${g}${shade}`, F + 'makes_way_for_zoom_teams', F + 'facetime_too_whenever_the_app')}
 ${tile(4, `<div class="b-desk"></div>${g}<div class="b-bar"><img src="${A}glowrim.svg" alt=""><img src="${A}battery.svg" alt=""><img src="${A}wifi.svg" alt=""><img src="${A}cc.svg" alt=""><span>${T(D + 'wed_dec_30')}</span><b>${T(D + 'time_2220')}</b></div>
@@ -130,8 +128,8 @@ ${tile(7, `<img class="b-snow" src="${A}snowman.webp" alt="">${shade}<div class=
 
 function tile1(el, t) {
   const g = new Garland(el.querySelector('.b-g'), LAY.t1, 11), cur = el.querySelector('.b-cur'), send = el.querySelector('.b-send'), pic = el.querySelector('.b-pic');
-  const from = [330, 250], to = [715.55, 118.21], LOOP = 8.6;
-  let hole = 0, hx = 726, user = null, sentAt = -9, now = 0, label = '';
+  const from = [845, 148], to = [655, 109], LOOP = 8.6;
+  let hole = 1, hx = 726, user = null, sentAt = -9, now = 0, label = '';
   const say = k => { if (k !== label) { label = k; send.textContent = t(k); } };
   const unit = () => pic.clientWidth / 996.518;
   const move = ev => { if (ev.pointerType === 'mouse') { const r = pic.getBoundingClientRect(), k = unit(); user = [(ev.clientX - r.left) / k, (ev.clientY - r.top) / k]; } };
@@ -144,7 +142,7 @@ function tile1(el, t) {
       now = e;
       const k = unit(), x = still ? 2.4 : e % LOOP;
       // курсор приходит в правый нижний угол кнопки: ее ширина зависит от языка
-      if (label === 'features.send' && k) to[0] = (send.parentNode.offsetLeft + send.offsetLeft + send.offsetWidth) / k - 24;
+      if (label === 'features.send' && k) to[0] = (send.parentNode.offsetLeft + send.offsetLeft + send.offsetWidth) / k - 19;
       let p, over;
       if (user && !still) {
         p = user; over = p[1] < 215; cur.style.opacity = 0;

@@ -19,23 +19,3 @@ export function viewport(ih) {
   document.documentElement.style.setProperty('--sb', big - ih + 'px'); return big;
 }
 
-// На телефон Glowrim не поставить, поэтому вместо скачивания предлагаем отправить ссылку себе.
-export function phoneUI(t) {
-  if (!(matchMedia('(hover: none) and (pointer: coarse)').matches)) return;
-  document.documentElement.classList.add('touch');
-  for (const g of document.querySelectorAll('.get:not([data-ready])')) {
-    g.dataset.ready = '';
-    const a = document.createElement('a'); a.className = 'btn ' + (g.id === 'b22' ? 'r' : 'w'); a.href = PAGE; a.textContent = t('site.send_link'); a.setAttribute('role', 'button'); a.addEventListener('click', e => send(e, a, t));
-    const p = document.createElement('p'); p.className = 'note'; p.textContent = t('site.computer_only');
-    g.prepend(a, p);
-  }
-}
-async function send(e, a, t) {
-  if (navigator.share) {
-    e.preventDefault();
-    try { return void await navigator.share({ title: 'Glowrim', url: PAGE }); } catch (x) { if (x.name === 'AbortError') return; }
-  }
-  if (!navigator.clipboard) return e.defaultPrevented ? void (location.href = PAGE) : undefined; // ничего не вышло: обычная ссылка
-  e.preventDefault();
-  try { await navigator.clipboard.writeText(PAGE); a.setAttribute('aria-live', 'polite'); a.textContent = t('site.link_copied'); setTimeout(() => a.textContent = t('site.send_link'), 2600); } catch { location.href = PAGE; }
-}

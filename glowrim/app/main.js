@@ -1,7 +1,8 @@
+import { snowfall } from './snow.js?v=winter4';
 import { Clip, canDecode } from './clip.js';
 import { SCENES, FINAL } from './scenes.js';
 import { makeChats } from './chat.js';
-import { phoneScenes, phoneUI, viewport, narrow, CROP } from './phone.js';
+import { phoneScenes, viewport, narrow, CROP } from './phone.js';
 
 const $ = (s, r = document) => r.querySelector(s), qs = new URLSearchParams(location.search);
 const T = JSON.parse($('#dict').textContent), t = k => T[k] ?? k, ROOT = document.documentElement.dataset.root;
@@ -19,25 +20,14 @@ function measure() {
   document.documentElement.classList.toggle('tall', tall);
 }
 
-const flakes = Array.from({ length: 170 }, (_, i) => { const r = n => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }; return [r(1), r(2), i < 110 ? 0 : i < 155 ? 1 : 2]; });
-const WIND = [[16, 520, 1, .4], [34, 1050, 2, .45], [90, 2300, 5, .28]];
-function snow(g, x0, y0, w, h, q) {
-  const k = Math.max(h, 500) / 1080; g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.strokeStyle = '#deecff'; g.lineCap = 'round';
-  for (const [a, b, l] of flakes) {
-    const [L, v, th, al] = WIND[l], x = (a * (w + 300) + v * k * q * .86) % (w + 300) - 150, y = (b * (h + 300) + v * k * q * .5) % (h + 300) - 150;
-    g.globalAlpha = al; g.lineWidth = Math.max(.6, th * k); g.beginPath(); g.moveTo(x0 + x, y0 + y); g.lineTo(x0 + x + L * k * .86, y0 + y + L * k * .5); g.stroke();
-  }
-  g.restore();
-}
-
 // Лента экранов: стоит, пока играет сцена, потом едет до следующей, как обычная страница.
 class Film {
   constructor(el, list) {
     this.el = el; this.stage = $('.stage', el); this.cv = $('canvas', el); this.g = this.cv.getContext('2d', { alpha: false });
     this.s = list.map(o => {
       const s = { ...o, own: o, el: $(`[data-s="${o.id}"]`, el) };
-      s.keys = !!$('a', s.el); if (s.keys) { s.el.style.visibility = 'visible'; s.el.style.transform = 'translate3d(0,200vh,0)'; } // ссылки всегда доступны с клавиатуры
-      if (s.still) { s.img = new Image(); s.img.onload = () => { s.img.ok = true; this.dirty = 1; }; s.src = `${ROOT}public/img/${s.still}.webp`; }
+      s.keys = !!$('a,button', s.el); if (s.keys) { s.el.style.visibility = 'visible'; s.el.style.transform = 'translate3d(0,200vh,0)'; } // ссылки всегда доступны с клавиатуры
+      if (s.still || s.id === '01') { s.img = new Image(); s.img.onload = () => { s.img.ok = true; this.dirty = 1; }; s.src = `${ROOT}public/img/${s.id === '01' ? 'city-clear3' : s.id === '02' ? 'house-clear3' : s.still}.webp`; }
       else if (!s.dom) s.clip = new Clip(ROOT, s.id, () => this.dirty = 1);
       return s;
     });
@@ -49,12 +39,12 @@ class Film {
     const m = narrow(vw, vh); // телефон: свои настройки сцен и легкие клипы, при повороте меняются
     if (m !== this.m || tall !== this.tall) this.s.forEach(s => {
       Object.assign(s, { split: undefined, base: undefined }, s.own, tall ? s.phone : {});
-      if (s.clip && m !== !!this.m) { s.clip.closed = true; s.clip.rest(); s.clip = new Clip(ROOT, (m ? 'm/' : '') + s.id, () => this.dirty = 1); }
+      if (s.clip && m !== !!this.m) { s.clip.closed = true; s.clip.rest(); s.clip = new Clip(ROOT, (m && s.id !== '19' ? 'm/' : '') + s.id, () => this.dirty = 1); }
     });
     this.m = m; this.tall = tall;
     let T0 = 0, S = 0;
     this.s.forEach((s, i) => {
-      s.H = tall || s.h === 1080 ? vh : Math.min(vh, Math.round(s.h * vw / 1920)); s.rest = Math.round((vh - s.H) / 2); s.T = T0; T0 += s.H;
+      s.H = tall && s.id === '19' ? Math.round(vw * .88) : tall || s.h === 1080 ? vh : Math.min(vh, Math.round(s.h * vw / 1920)); s.rest = Math.round((vh - s.H) / 2); s.T = T0; T0 += s.H;
       const p = this.s[i - 1]; if (p) S += s.enter = s.T - s.rest - (p.T - p.rest);
       s.a = S; S += (calm ? .35 * s.hold : tall ? s.m ?? .8 * s.hold : s.hold) * vh; s.b = S;
       s.el.style.height = s.H + 'px'; s.el.style.setProperty('--ex', s.H - s.h * u + 'px');
@@ -105,15 +95,16 @@ class Film {
     const hit = calm ? 0 : (HIT[s.id] || 0) * Math.exp(-Math.max(sec, 0) * 9) * (sec >= 0);
     const split = tall && s.split; // телефон: герой сверху, текст на черном под ним, как в вертикальном ролике
     let k = split ? s.H * split / ih * (s.base || 1) : Math.max(vw / 1920, s.H / frame) * (s.base || 1) * (s.zoom ? s.zoom(calm ? .3 : q) : 1) * (1 + .03 * hit);
-    const cx = tall ? (s.pan ? mix(s.pan[0], s.pan[1], smooth((q - .6) / .14)) : s.v[0]) : s.at ? s.at[0] : .5;
+    const cx = tall && s.id === '19' ? .61 : tall ? (s.pan ? mix(s.pan[0], s.pan[1], smooth((q - .6) / .14)) : s.v[0]) : s.at ? s.at[0] : .5;
     const w = 1920 * k, h = ih * k, a = s.at || [.5, .5];
     let x = tall ? vw / 2 - cx * w : (vw - 1920 * k) * a[0], yy;
     if (tall || s.h === 1080) yy = (s.H - h) * (tall ? .5 : .5); else { const k0 = vw / 1920; yy = (s.y || 0) * k0 - (h - ih * k0) * a[1] + (s.base ? (h - ih * k0) * (a[1] - .5) : 0); }
-    const c = this.m && s.clip && CROP[s.id] || [0, 1];
+    const c = this.m && s.id !== '19' && s.clip && CROP[s.id] || [0, 1];
     x = clamp(x, vw - (c[0] + c[1]) * w, -c[0] * w); yy = split ? Math.min(0, s.H * split - h) : clamp(yy, s.H - h, 0);
     x += hit * 10 * Math.sin(sec * 62) * (w > vw + 20); 
     g.save(); g.beginPath(); g.rect(0, y, vw, s.H); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(im, x + c[0] * w, y + yy, c[1] * w, h); g.restore();
-    if (s.snow) snow(g, 0, y, vw, s.H, calm ? .2 : q * 1.6);
+    s.projection = { x, y: y + yy, w, h };
+    if (s.snow) s.light = { x: x + a[0]*w, y: y + yy + a[1]*h, radius: h*.18 };
   }
   titles(s, sec, k) {
     s.sl ||= [...s.el.querySelectorAll('[data-at]')].map(el => ({ el, at: +el.dataset.at, out: +(el.dataset.out || 99), kind: el.dataset.k || 'slam', keys: el.matches('a') || !!$('a', el), last: '' }));
@@ -129,14 +120,15 @@ class Film {
 const HIT = { '04': 1, '06': 0, '09': .3, '10': .5, '11': .8, '12': 1, '17': 1, '18': 1 };
 
 let still = qs.has('still');
-phoneUI(t);
+
 measure();
 const chats = makeChats(t, ROOT, $, () => films.forEach(f => f.dirty = 1));
 const films = [new Film($('#film'), phoneScenes(SCENES)), new Film($('#final'), phoneScenes(FINAL))];
+const weather = qs.has('reduce') ? null : snowfall(films[0], films[1], matchMedia('(prefers-reduced-motion: reduce)'));
 function relayout(keep) {
   // при повороте и смене размера остаемся на той же сцене
   const at = keep && films.map(f => { const p = scrollY - f.top, i = f.s.findIndex(s => p <= s.b); return p >= 0 && i >= 0 ? [f, i, (p - f.s[i].a) / (f.s[i].b - f.s[i].a)] : 0; }).find(Boolean);
-  measure(); chats.layout({ vw, vh, u, tall }); films.forEach(f => f.layout()); films.forEach(f => f.top = f.el.offsetTop);
+  measure(); chats.layout({ vw, vh, u, tall }); films.forEach(f => f.layout()); films.forEach(f => f.top = f.el.offsetTop); weather?.layout(vw, vh);
   if (at) { const [f, i, k] = at, s = f.s[i]; scrollTo(0, f.top + s.a + clamp(k, -.5) * (s.b - s.a)); f.pos = -1; }
 }
 relayout();
@@ -145,7 +137,7 @@ addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight
 document.fonts.ready.then(() => relayout(true));
 
 let last = performance.now();
-function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; for (const f of films) f.tick(dt, window.__now ?? now / 1000); requestAnimationFrame(loop); }
+function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; for (const f of films) f.tick(dt, window.__now ?? now / 1000); weather?.tick(dt); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 
 // язык: остаемся на том же месте истории
@@ -166,7 +158,7 @@ const set = on => { snd.setAttribute('aria-pressed', on); snd.setAttribute('aria
 document.addEventListener('visibilitychange', () => { if (document.hidden && au && !au.paused) { au.pause(); set(false); } });
 
 // экран 21 делает отдельный модуль
-import(`../bento/bento.js`).then(m => m.mountBento($('#bento'), t, { lang: document.documentElement.lang, still: calm })).then(() => { phoneUI(t); relayout(true); }).catch(() => {});
+import(`../bento/bento.js`).then(m => m.mountBento($('#bento'), t, { lang: document.documentElement.lang, still: calm })).then(() => {  relayout(true); }).catch(() => {});
 if (window.ResizeObserver) new ResizeObserver(() => films.forEach(f => f.top = f.el.offsetTop)).observe($('#bento'));
 // фокус с клавиатуры: страница сама доезжает до экрана с этой ссылкой
 document.addEventListener('focusin', e => { const s = e.target.closest?.('.sc[data-s]'); if (!s || !e.target.matches(':focus-visible')) return; s.closest('.stage').scrollTop = 0; go(s.dataset.s, s.dataset.s === '22' ? .3 : 0); });
