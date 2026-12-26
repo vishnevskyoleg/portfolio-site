@@ -1,0 +1,81 @@
+/* Телефон и вертикальный планшет. Подключать после style.css. Размеры из ролика 9:16: --m это 1/1080 ширины, --sb закрыто адресной строкой. */
+.tall{--low:calc(var(--sb,0px) + max(20px,env(safe-area-inset-bottom)));--side:calc(60*var(--m))}
+.tall .stage{touch-action:pan-y}
+.tall .btn{min-height:56px;font-size:max(17px,calc(46*var(--m)));padding:0 24px;-webkit-tap-highlight-color:transparent;transform-origin:50% 50%}
+.tall .btn.w{background:#fff}
+.tall .ui a,.tall .ui button{min-width:48px;height:48px}
+.note{font:400 max(14px,calc(38*var(--m)))/1.4 Inter,sans-serif;color:#d9dde5;text-wrap:pretty}
+.note a{white-space:nowrap;text-underline-offset:.18em;padding:14px 0}
+html:not(.tall) .note{display:none}
+
+/* 01: имя сверху, все действия внизу под большим пальцем */
+.tall [data-s="01"],.tall [data-s="22"]{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--side) var(--low)}
+.tall #w01,.tall #w20{top:11vh}
+.tall [data-s="01"]>.sub,.tall #b01,.tall [data-s="01"]>.note,.tall #t22,.tall #b22,.tall [data-s="22"]>.note,.tall [data-s="22"]>.who{position:relative;inset:auto}
+.tall [data-s="01"]>.sub{font-size:max(24px,calc(66*var(--m)));line-height:1.15;margin-bottom:18px}
+.tall [data-s="01"]>.note,.tall [data-s="22"]>.note{margin-top:12px}
+.tall .shade01{background:linear-gradient(#05070c00,#05070ce6 70%) bottom/100% 52% no-repeat,#05070c66}
+
+/* 06, 07: титры как в ролике 9:16 */
+.tall #t06,.tall:lang(en) #t06{top:59%;bottom:auto;left:var(--side);font-size:calc(225*var(--m))}
+.tall:lang(en) #t06{font-size:calc(205*var(--m))}
+.tall #t07{top:13vh;font-size:calc(200*var(--m));text-wrap:balance}
+
+.tall:lang(en) #t07{font-size:calc(165*var(--m))}
+
+/* 08: переписка во всю ширину, крупнее */
+.tall #chat08{--p:calc(2.05*var(--m));left:0;right:0;width:auto;top:44%;bottom:0;height:auto;border-radius:0;box-shadow:none}
+.tall #chat08 header{height:58px;padding-left:16px}.tall #chat08 footer{height:calc(56px + var(--sb,0px));padding-bottom:var(--sb,0px);font-size:16px}
+.tall #chat08 header b{font-size:17px}.tall #chat08 header div span{font-size:14px}
+.tall #chat08 .msg{padding:0 14px}.tall #chat08 .msg time,.tall #tg .msg time{font-variant-numeric:tabular-nums}
+
+.tall #chat08 .msg.set span{white-space:normal;text-wrap:balance}.tall #chat08 .msg.set p{max-width:calc(300*var(--p))}
+
+/* 13, 14: окно растет вместе с наездом (--e), пузыри не заходят под ветки */
+.tall #desk #tg{top:calc(128px - 190px*var(--e,1));height:calc(811px + 380px*var(--e,1))}
+.tall #tg .msg{padding:0 58px 0 56px;gap:11px}.tall #tg .msg .ava{width:52px;height:52px}
+.tall #tg .msg p{font-size:34.5px;line-height:43px;padding:12px 80px 13px 20px}.tall #tg .msg:not(.set) p{max-width:560px}
+.tall #tg header{padding-left:58px}.tall #tg footer{padding-left:58px;font-size:26px}
+.tall #tg header b{font-size:28px;line-height:33px}.tall #tg header div span{font-size:23px}
+/* пока экран маленький, шапка чата спрятана: ее все равно перекрывают меню и ветки */
+.tall #tg header>*{opacity:clamp(0,(var(--e,1) - .6)*5,1)}
+/* комната над ноутбуком: верхняя полоска того же фото (окно со снегом), вытянутая вверх, вместо черного */
+.tall #desk.on #cam::after{content:"";position:absolute;left:-552.4px;top:-210.7px;width:2347.1px;height:165px;transform-origin:50% 0;transform:scaleY(-4.5);background:linear-gradient(#05070c1a,#05070c 85%),linear-gradient(#0e1a2b73,#0e1a2b73),url(../public/img/laptop.webp) top/100% 1486.3px no-repeat;background-blend-mode:normal,multiply}
+
+.tall #cam::before{-webkit-mask-image:linear-gradient(#000 82%,#0000);mask-image:linear-gradient(#000 82%,#0000)}
+
+/* 22: призыв, действие, подпись, без наложений на 360x640 */
+.tall #t22{font-size:calc(176*var(--m));margin-bottom:18px}
+.tall [data-s="22"]>.who{margin-top:clamp(14px,3vh,30px);gap:16px}
+.tall .who b{font-size:max(19px,calc(58*var(--m)))}.tall .who div{font-size:14px;line-height:1.4}.tall .who a{margin-top:0;padding:12px 0;line-height:20px}
+.tall #w22{bottom:calc(5vh + var(--sb,0px))}
+
+/* низкий экран (360x640, браузер внутри приложения): титры меньше и не ложатся на снеговика */
+@media (max-width:599px) and (max-height:700px){
+  .tall #t07{top:9vh;font-size:calc(170*var(--m))}.tall:lang(en) #t07{top:7vh;font-size:calc(148*var(--m))}
+  .tall #t22{font-size:calc(136*var(--m));margin-bottom:12px}.tall [data-s="22"]::before{inset:26% 0 0}
+  .tall [data-s="22"]>.note{margin-top:8px}.tall [data-s="22"]>.who{margin-top:8px}.tall .who div{line-height:1.3}.tall .who a{padding:12px 0;margin-bottom:-12px}
+}
+
+/* планшет: колонка не растягивается на всю ширину */
+@media (min-width:600px){
+  .tall .btn{align-self:flex-start;min-width:360px;font-size:20px}
+  .tall .note,.tall .who{max-width:520px;font-size:17px}.tall .who div{font-size:17px}
+  .tall #t22{font-size:calc(130*var(--m))}.tall #t06,.tall:lang(en) #t06{font-size:calc(170*var(--m))}.tall #t07{font-size:calc(150*var(--m))}
+  .tall #chat08{--p:calc(1.35*var(--m));left:50%;right:auto;width:78%;translate:-50% 0;top:46%;bottom:calc(4vh + var(--sb,0px));border-radius:16px}
+  .tall #chat08 header{height:76px}.tall #chat08 header b{font-size:22px}.tall #chat08 header div span,.tall #chat08 footer{font-size:18px}
+  .tall #desk #tg{top:calc(128px - 40px*var(--e,1));height:calc(811px + 80px*var(--e,1))}
+  .tall #w01,.tall #w20,.tall #w22{font-size:calc(800*var(--m))}
+}
+@media (prefers-reduced-motion:reduce){.tall .btn{transition:none}}
+.tall #desk .dock{width:687px;margin-left:-343.5px} /* край Dock после целого значка */
+
+/* Скачать на телефоне: отправить ссылку себе, под ней обе загрузки и предупреждение */
+.tall .get{position:relative;inset:auto;display:flex;flex-direction:column;align-items:stretch}
+.tall #b01,.tall #b22{left:auto;right:auto;top:auto;bottom:auto}
+.tall .get .row{gap:10px}.tall .get .row .btn{flex:1 1 auto}
+.tall .get .note{margin-top:10px}
+.tall .fine{max-width:none;margin-top:10px;font-size:13px;line-height:1.35}
+.touch .get .row{margin-top:10px}.touch .get .row .btn{min-height:46px;height:46px;font-size:15px;padding:0 12px;background:#05070c99;color:#fff;box-shadow:inset 0 0 0 1px #fff9}
+.touch #b22 .note{display:none} /* то же сказано на первом экране */
+@media (max-width:599px) and (max-height:700px){.tall #w01{top:7vh;font-size:calc(900*var(--m))}.tall [data-s="01"]>.sub{font-size:20px;margin-bottom:12px}}

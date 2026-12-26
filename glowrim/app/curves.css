@@ -1,0 +1,9 @@
+/* Собрано кривые.py и файлы.py. Подключается последним. Файлов Druk и DIN Pro на сайте нет: слова стоят кривыми, текст рядом для чтения с экрана. */
+.ttl,.who b,.bento h2,.bento h3{font-family:Inter,sans-serif;font-weight:700;letter-spacing:0;word-spacing:-0.0819em}
+.who b{word-spacing:-0.1139em}
+.cv{font-style:normal}.cv svg{display:inline-block;height:0.7120em;overflow:visible;fill:currentColor;vertical-align:baseline;position:relative;top:0.0224em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.word,.tall .word{font-family:Impact,sans-serif;color:transparent;height:.8em}
+.word{width:2.0670em}.tall .word{width:0.8930em}
+.word::before{content:"";position:absolute;inset:-.2em 0;background:url(../public/img/word.svg) 0 0/100% 100% no-repeat}
+.tall .word::before{background-image:url(../public/img/word-tall.svg)}
