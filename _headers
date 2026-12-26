@@ -14,12 +14,6 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   Link: </llms.txt>; rel="alternate"; type="text/plain"; title="LLM-readable profile"
 
-/cases/
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/ru/cases/
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-
 /glowrim/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 

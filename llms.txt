@@ -56,8 +56,7 @@ CSS Winner, Awwwards, MarCom Awards, dotCOMM Awards, W3 Awards, AVA Digital Awar
 
 - [Home, English](https://lovelyfriendly.com/): roles, awards, clients, industries, services, contacts
 - [Home, Russian](https://lovelyfriendly.com/ru/): the same in Russian
-- [Selected work](https://lovelyfriendly.com/cases/) and [Работы](https://lovelyfriendly.com/ru/cases/): images and videos from the portfolio
-- [Glowrim](https://lovelyfriendly.com/glowrim/) and [Glowrim на русском](https://lovelyfriendly.com/glowrim/ru/): Christmas lights for your desktop
+- [Glowrim](https://glowrim.lovelyfriendly.com/) and [Glowrim на русском](https://glowrim.lovelyfriendly.com/ru/): Christmas lights for your desktop
 
 ## Коротко по-русски
 
