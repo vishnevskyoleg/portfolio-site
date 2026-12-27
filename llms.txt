@@ -58,6 +58,8 @@ CSS Winner, Awwwards, MarCom Awards, dotCOMM Awards, W3 Awards, AVA Digital Awar
 - [Home, Russian](https://lovelyfriendly.com/ru/): the same in Russian
 - [Glowrim](https://glowrim.lovelyfriendly.com/) and [Glowrim на русском](https://glowrim.lovelyfriendly.com/ru/): Christmas lights for your desktop
 
-## Коротко по-русски
+## По-русски
 
-Олег Вишневский — AI-инженер, Digital Lead, дизайн-директор, арт-директор и AI-эксперт; UX- и UI-дизайнер, визуальный, продуктовый и веб-дизайнер, дизайнер дизайн-систем и айдентики, разработчик приложений, AI-видеопродюсер, разработчик AI-пайплайнов, консультант и тренер по AI. Больше 20 лет в digital, Тбилиси. Делает продуктовые интерфейсы, сайты для продуктов, дизайн-системы и айдентику, строит AI-пайплайны и работу с агентами от аналитики до готового кода. Отрасли: MedTech, HealthTech, FinTech, EdTech и другие. Связь: vvvvishnevsky@gmail.com.
+Я Олег Вишневский, AI-инженер и дизайн-директор из Тбилиси. Больше 20 лет работаю в digital. Проектирую интерфейсы, делаю сайты и дизайн-системы. С 2022 года работаю с AI, от аналитики до готового кода.
+
+[Портфолио на русском](https://lovelyfriendly.com/ru/) · [Работы на Dribbble](https://dribbble.com/vishnevsky) · [Написать мне](mailto:vvvvishnevsky@gmail.com)

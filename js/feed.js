@@ -19,6 +19,10 @@
   var BASE = (function () { var sc = document.currentScript; try { return new URL('../assets/cases/', sc.src).href; } catch (e) { return 'assets/cases/'; } })();
   var feed = document.querySelector('[data-feed]'); if (!feed) return;
   var track = feed.querySelector('.feed__track'); if (!track) return;
+  // Static media links work without scripts. The interactive feed owns taps and keyboard navigation.
+  Array.prototype.forEach.call(track.querySelectorAll('a > .feed__item'), function (img) {
+    track.replaceChild(img, img.parentNode);
+  });
   var items = Array.prototype.slice.call(feed.querySelectorAll('.feed__item'));
   var half = items.length / 2;
   var head = document.querySelector('.cases__h');
