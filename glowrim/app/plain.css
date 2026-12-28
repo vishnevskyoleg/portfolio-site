@@ -1,7 +1,7 @@
 /* The film and its controls need JS. Keep the first scene in document flow. */
 body{max-width:48rem;margin:auto;padding:1rem clamp(1rem,5vw,3rem) 4rem;line-height:1.55;overflow-wrap:anywhere}
 .ui{position:static;justify-content:flex-end}
-.ui .sound,#final,.stage>canvas,.stage>.sc:not([data-s="01"]),.shade01,.word::before,.sc::after{display:none}
+.g01,.ui .sound,#final,.stage>canvas,.stage>.sc:not([data-s="01"]),.shade01,.word::before,.sc::after{display:none}
 #film .stage,#film [data-s="01"],#w01,#b01,.sub{position:static;contain:none;visibility:visible;height:auto;width:auto;overflow:visible;white-space:normal}
 #w01{font:700 clamp(2rem,11vw,5rem)/1.1 Inter,sans-serif;color:#ff555a;letter-spacing:-.05em}
 .sub{font:500 1.2rem/1.4 Inter,sans-serif;margin:1rem 0}

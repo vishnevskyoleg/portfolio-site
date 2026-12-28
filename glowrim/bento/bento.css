@@ -1,7 +1,7 @@
 /* Экран 21 «Что умеет». Размеры в единицах макета Figma (ширина 1920): 1 единица = var(--u). */
 @font-face{font-family:"Glowrim Inter";src:url(assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .bento-host{container:bento/inline-size;background:#05070c}
-.bento{--u:calc(100cqw/1920);--p:var(--u);--cream:#ece9e2;--sub:#c4c9d2;--tile:#10131b;--head:var(--bento-head,"Glowrim DIN");--text:var(--bento-text,"Glowrim Inter");
+.bento{--u:calc(100cqw/1920);--p:var(--u);--cream:#ece9e2;--sub:#c4c9d2;--tile:#10131b;--head:var(--bento-head,Inter);--text:var(--bento-text,"Glowrim Inter");
   position:relative;height:calc(var(--u)*2040);color:var(--cream);font-family:var(--text),sans-serif;-webkit-font-smoothing:antialiased;font-optical-sizing:none;overflow:hidden}
 .bento *{box-sizing:border-box;margin:0}
 .bento h2,.bento h3{font-family:var(--head),sans-serif;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}

@@ -1,4 +1,4 @@
-/* Собрано кривые.py и файлы.py. Подключается последним. Файлов Druk и DIN Pro на сайте нет: слова стоят кривыми, текст рядом для чтения с экрана. */
+/* Собрано кривые.py и файлы.py. Подключается последним. Слова стоят кривыми, текст рядом для чтения с экрана. */
 .ttl,.who b,.bento h2,.bento h3{font-family:Inter,sans-serif;font-weight:700;letter-spacing:0;word-spacing:-0.0819em}
 .who b{word-spacing:-0.1139em}
 .cv{font-style:normal}.cv svg{display:inline-block;height:0.7120em;overflow:visible;fill:currentColor;vertical-align:baseline;position:relative;top:0.0224em}

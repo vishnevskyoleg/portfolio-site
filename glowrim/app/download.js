@@ -5,37 +5,26 @@ const mobile = /android|iphone|ipad|ipod/i.test(platform + ' ' + navigator.userA
   (/mac/i.test(platform) && navigator.maxTouchPoints > 1) ||
   (!/win/i.test(platform) && matchMedia('(hover:none) and (pointer:coarse)').matches);
 const groups = [...document.querySelectorAll('.get')];
-const files = [...groups[0].querySelectorAll('.row a')].map(a => a.href);
 function el(tag, cls, label) {
   const n = document.createElement(tag);
   n.className = cls;
   n.textContent = label;
   return n;
 }
-function choose(os, active) {
-  for (const g of groups) {
-    const row = el('div','row','');
-    const notice = el('p','fine','');
-    if (os) {
-      const primary = el('a','btn w',t('get_' + os));
-      primary.href = files[os === 'mac' ? 0 : 1];
-      row.append(primary);
-      const help = el('a','',t(os + '_help'));
-      help.href = t(os === 'mac' ? 'warn_url' : 'win_url');
-      notice.append(t(os + '_note') + ' ',help);
-    }
-    for (const key of ['mac','win']) if (os !== key) {
-      const option = el('button',os ? 'btn alt' : 'btn w',t(key));
-      option.onclick = () => choose(key,g);
-      row.append(option);
-    }
-    g.replaceChildren(row,notice);
-    if (active === g) row.firstChild.focus({preventScroll:true});
-  }
+// На Windows первой и белой становится кнопка для Windows. Обе кнопки качают сразу.
+function windowsFirst(g) {
+  const row = g.querySelector('.row'), mac = row.querySelector('[data-os=mac]'), win = row.querySelector('[data-os=win]');
+  mac.className = 'btn o';
+  win.className = 'btn w';
+  mac.textContent = t('mac');
+  mac.setAttribute('aria-label', t('get_mac'));
+  win.textContent = t('get_win');
+  win.removeAttribute('aria-label');
+  row.prepend(win);
 }
 function phone(g) {
   const url = document.querySelector('link[rel=canonical]').href;
-  const copy = el('button',navigator.share ? 'btn alt' : 'btn w',t('copy'));
+  const copy = el('button',navigator.share ? 'btn o' : 'btn w',t('copy'));
   const status = el('div','share-status','');
   status.setAttribute('role','status');
   const manual = el('input','manual','');
@@ -57,9 +46,9 @@ function phone(g) {
     catch { status.textContent = t('manual'); manual.hidden = false; manual.focus(); manual.select(); }
   };
   row.append(copy);
-  g.replaceChildren(el('p','phone-note',t('computer_only')),row,status,manual);
+  g.replaceChildren(el('p','phone-note',t('computer_only')),row,status,manual,g.querySelector('.repo-link'));
 }
 if (mobile) {
   document.documentElement.classList.add('phone-share');
   groups.forEach(phone);
-} else choose(/mac/i.test(platform) ? 'mac' : /win/i.test(platform) ? 'win' : '');
+} else if (/win/i.test(platform)) groups.forEach(windowsFirst);

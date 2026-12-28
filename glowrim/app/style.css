@@ -12,9 +12,9 @@ a{color:inherit}
 .stage>canvas{position:absolute;inset:0;width:100%;height:100%}
 .sc{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;visibility:hidden}
 .sc::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--dim,0);pointer-events:none}
-.word{position:absolute;white-space:nowrap;font:900 calc(887*var(--u))/.8 "Druk Cond",Impact,sans-serif;text-transform:uppercase;color:var(--red);font-kerning:normal}
+.word{position:absolute;white-space:nowrap;font:900 calc(887*var(--u))/.8 Impact,sans-serif;text-transform:uppercase;color:var(--red);font-kerning:normal}
 .sc h1,.sc h2{font-weight:900}
-.ttl{position:absolute;white-space:pre;font:900 calc(96*var(--u))/.85 "DIN Pro Cond","Arial Narrow",sans-serif;letter-spacing:-.02em;color:var(--red);text-transform:uppercase}
+.ttl{position:absolute;white-space:pre;font:900 calc(96*var(--u))/.85 Inter,sans-serif;letter-spacing:-.02em;color:var(--red);text-transform:uppercase}
 .btn{position:absolute;display:grid;place-items:center;height:calc(61.39*var(--u));padding:0 calc(31*var(--u));font:600 calc(19.533*var(--u))/1.21 Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background-color .18s,color .18s}
 .btn.w{background:#fff9;color:var(--ink)}.btn.r{background:var(--red);color:#fff}
 @media (hover:hover){.btn.w:hover{background:#fff}.btn.r:hover{background:#fff;color:var(--ink)}}
@@ -32,7 +32,7 @@ a{color:inherit}
 #w22{left:calc(50% - 929.2*var(--u));bottom:calc(-11.6*var(--u));top:auto;font-size:calc(899.07*var(--u));margin-bottom:calc(8.500*var(--u))}
 #t22{left:calc(53*var(--u));top:calc(36*var(--u))}#b22{left:calc(53*var(--u));top:calc(240*var(--u))}
 .who{position:absolute;left:calc(53.3*var(--u));bottom:calc(60*var(--u));display:flex;height:calc(118*var(--u))}
-.who b{width:calc(269*var(--u));white-space:pre;font:900 calc(40*var(--u))/.89 "DIN Pro Cond",sans-serif;letter-spacing:-.052em;text-transform:uppercase}
+.who b{width:calc(269*var(--u));white-space:pre;font:900 calc(40*var(--u))/.89 Inter,sans-serif;letter-spacing:-.052em;text-transform:uppercase}
 .who div{width:calc(471*var(--u));font:400 calc(21.33*var(--u))/calc(29.22*var(--u)) Inter,sans-serif}
 :lang(en) .who div{text-wrap:balance}.who a{display:block;margin-top:calc(31.5*var(--u));font-size:calc(20*var(--u));line-height:calc(28*var(--u));text-underline-offset:.18em;width:max-content}
 
@@ -88,12 +88,12 @@ a{color:inherit}
 .ui a,.ui button{min-width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;font:600 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;text-shadow:0 1px 6px #0009;padding:0 4px}
 .ui svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #0008)}.sound[aria-pressed=false] .wv{display:none}.sound[aria-pressed=true] .x{display:none}
 .down .ui:not(:focus-within),.no-ui .ui:not(:focus-within){opacity:0;pointer-events:none;transform:translateY(-8px)}
-#bento{--bento-head:"DIN Pro Cond";--bento-text:Inter;position:relative;z-index:2;background:var(--ink)}
+#bento{--bento-head:Inter;--bento-text:Inter;position:relative;z-index:2;background:var(--ink)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:fixed;z-index:30;left:16px;top:-80px;background:#fff;color:var(--ink);padding:14px 18px;font-weight:600}.skip:focus{top:16px}
 
 /* Телефон: размеры из вертикальной версии ролика, 1080 по ширине */
-.tall .word{font-family:"Druk XXCond","Druk Cond",sans-serif}
+.tall .word{font-family:Impact,sans-serif}
 .tall #w01,.tall #w20,.tall #w22{left:50%;translate:-50% 0;font-size:calc(1035*var(--m))}
 .tall #w01,.tall #w20{top:14vh}.tall #w22{bottom:5vh;margin:0}
 .tall .shade01{background:linear-gradient(#05070c00,#05070cd9) bottom/100% 40% no-repeat,#05070c8c}

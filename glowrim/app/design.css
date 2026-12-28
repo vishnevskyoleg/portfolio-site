@@ -2,7 +2,6 @@
 .get .row{align-items:center;gap:16px}
 .get .btn,.tall .get .btn{border:0;border-radius:14px;min-height:56px;height:auto;padding:12px 24px;font:600 18px/1.25 Inter,sans-serif;cursor:pointer;text-align:center;white-space:normal}
 .get .btn.w{background:white;color:#090c12}
-.get .alt{background:transparent;color:white;box-shadow:none}
 .get .btn:hover{background:#e7edf4;color:#090c12}
 .get .btn:active{background:#c2cddb;color:#090c12;transform:none}
 .get :focus-visible,.ui :focus-visible,.skip:focus-visible{outline:3px solid #ffcd51;outline-offset:4px}
@@ -54,3 +53,29 @@ html:not(.tall) .get .row{flex-wrap:nowrap}
 @media(max-height:540px) and (orientation:landscape){
  html:not(.tall) #w01{font-size:49vh;left:50%;translate:-50% 0}
 }
+/* 28.12: обе загрузки видны сразу, края кнопок совпадают со строкой под ними */
+.get .row .btn{flex:1 1 auto}
+.get .row .btn{white-space:nowrap}
+.get .fine{margin-top:14px}
+.get .fine a{display:inline;padding:12px 0}
+.get .repo-link{display:inline-flex;align-items:center;min-height:44px;color:white;font:600 clamp(14px,1.16vw,18px)/1.3 Inter,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.get .repo-link:hover,.get .fine a:hover{color:#ffcf98}
+/* запятая в «Скачай,» не ложится на букву под ней */
+html:lang(ru) #t22{line-height:.95}
+html:lang(ru):not(.tall) #b22{top:calc(252*var(--u))}
+/* невысокое окно: логотип не доходит до кнопок, в обычном окне размер прежний */
+@media(min-height:541px){html:not(.tall) #w01{--t:max(calc(34*var(--u) + 44px),calc(110.5*var(--u) + var(--ex)*.4));top:var(--t);left:50%;translate:-50% 0;font-size:min(calc(887*var(--u)),calc((var(--vh) - var(--t) - 36*var(--u) - 160px)/.8))}}
+@media(max-width:720px){html:not(.tall) .get .row{flex-wrap:wrap}}
+/* Гирлянда на первом экране: та же ветка, что на рабочем столе в истории */
+.g01,.g01::after{position:absolute;left:0;top:0;width:100%;height:calc(128*var(--u));background:url(../public/img/garland-top.webp) 50% 0/calc(1920*var(--u)) auto repeat-x;pointer-events:none}
+.g01::after{content:"";background-image:url(../public/img/light-top.webp);mix-blend-mode:screen;animation:g01 3.6s ease-in-out infinite alternate}
+@keyframes g01{from{opacity:.45}to{opacity:1}}
+html:not(.tall) .first .ui{top:calc(100*var(--u))}
+@media(min-height:541px){html:not(.tall) #w01{--t:max(calc(100*var(--u) + 44px),calc(150*var(--u) + var(--ex)*.3))}}
+.tall .g01,.tall .g01::after{height:76px;background-size:1140px auto}
+.tall .first .ui{top:58px}
+.tall #w01{top:max(104px,14vh)}
+@media(max-height:540px) and (orientation:landscape){.g01{display:none}html:not(.tall) .first .ui{top:calc(34*var(--u))}}
+@media(max-width:599px) and (max-height:640px){.g01{display:none}.tall .first .ui{top:10px}.tall #w01{top:7vh}}
+.ui{transition:opacity .25s,transform .25s,top .25s}
+@media(prefers-reduced-motion:reduce){.g01::after{animation:none}}

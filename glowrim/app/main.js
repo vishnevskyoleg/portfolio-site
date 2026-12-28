@@ -87,7 +87,7 @@ class Film {
       if (dim) { g.fillStyle = `rgba(5,7,12,${dim})`; g.fillRect(0, y, vw, s.H); }
       if (s.dim !== dim) { s.dim = dim; s.el.style.setProperty('--dim', dim.toFixed(3)); }
     });
-    document.body.classList.toggle('no-ui', ['20', '22'].includes(this.s[act].id));
+    document.body.classList.toggle('first', this.s[act].id === '01'); document.body.classList.toggle('no-ui', ['20', '22'].includes(this.s[act].id));
   }
   picture(s, y, q, sec) {
     const im = s.clip ? s.clip.get(q) : s.img?.ok && s.img; if (!im) return;
@@ -161,5 +161,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && au 
 import(`../bento/bento.js`).then(m => m.mountBento($('#bento'), t, { lang: document.documentElement.lang, still: calm })).then(() => {  relayout(true); }).catch(() => {});
 if (window.ResizeObserver) new ResizeObserver(() => films.forEach(f => f.top = f.el.offsetTop)).observe($('#bento'));
 // фокус с клавиатуры: страница сама доезжает до экрана с этой ссылкой
-document.addEventListener('focusin', e => { const s = e.target.closest?.('.sc[data-s]'); if (!s || !e.target.matches(':focus-visible')) return; s.closest('.stage').scrollTop = 0; go(s.dataset.s, s.dataset.s === '22' ? .3 : 0); });
+let tabAt = -1e9; addEventListener('keydown', e => { if (e.key === 'Tab') tabAt = performance.now(); }, true);
+document.addEventListener('focusin', e => { const s = e.target.closest?.('.sc[data-s]'); if (!s || !e.target.matches(':focus-visible')) return; s.closest('.stage').scrollTop = 0; if (performance.now() - tabAt > 400) return; go(s.dataset.s, s.dataset.s === '22' ? .3 : 0); });
 window.__film = { go, films, chats };
