@@ -68,7 +68,7 @@ html:lang(ru):not(.tall) #b22{top:calc(252*var(--u))}
 @media(max-width:720px){html:not(.tall) .get .row{flex-wrap:wrap}}
 /* Гирлянда на первом экране: та же ветка, что на рабочем столе в истории */
 .g01,.g01::after{position:absolute;left:0;top:0;width:100%;height:calc(128*var(--u));background:url(../public/img/garland-top.webp) 50% 0/calc(1920*var(--u)) auto repeat-x;pointer-events:none}
-.g01::after{content:"";background-image:url(../public/img/light-top.webp);mix-blend-mode:screen;animation:g01 3.6s ease-in-out infinite alternate}
+.g01::after{content:"";background-image:url(../public/img/light-top.webp);animation:g01 3.6s ease-in-out infinite alternate}
 @keyframes g01{from{opacity:.45}to{opacity:1}}
 html:not(.tall) .first .ui{top:calc(100*var(--u))}
 @media(min-height:541px){html:not(.tall) #w01{--t:max(calc(100*var(--u) + 44px),calc(150*var(--u) + var(--ex)*.3))}}
