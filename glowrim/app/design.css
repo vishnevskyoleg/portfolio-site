@@ -142,3 +142,4 @@ html:lang(zh) :is(.fine,.who div,.b-txt p,.msg p span,.phone-note){line-break:st
 html:not(.tall):is(:lang(kk),:lang(zh)) .get .fine a{padding-inline:0}
 .tall:not(:lang(en)):not(:lang(ru)) .sub{text-wrap:balance}
 html:is(:lang(kk),:lang(fr),:lang(it),:lang(pl),:lang(pt)) .b-txt p{text-wrap:balance}
+html:lang(zh) .who div{text-wrap:balance}
