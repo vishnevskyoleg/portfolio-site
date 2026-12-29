@@ -115,7 +115,7 @@ html:not(.tall):not(:lang(en)):not(:lang(ru)) #b22{top:calc(258*var(--u))}
 html:not(.tall):not(:lang(en)):not(:lang(ru)) #t06{left:calc(120*var(--u))}
 html:not(.tall):is(:lang(de),:lang(kk)) #t06{left:calc(84*var(--u))}
 /* подпись первой плитки занимает две строки */
-@media(min-width:920px){html:lang(de) .b-t1 .b-txt{top:calc(var(--u)*400)}}
+@media(min-width:920px){html:is(:lang(de),:lang(kk)) .b-t1 .b-txt{top:calc(var(--u)*400)}}
 .tall:lang(de) #t06{font-size:calc(165*var(--m))}
 .tall:lang(ja) #t06{font-size:calc(180*var(--m))}
 .tall:lang(de) #t07{font-size:calc(175*var(--m))}
@@ -140,3 +140,4 @@ html:lang(zh) :is(.fine,.who div,.b-txt p,.msg p span,.phone-note){line-break:st
 .tall:lang(zh) #t22{font-size:min(calc(150*var(--m)),6.3vh)}
 @media(max-width:599px) and (max-height:700px){.tall:is(:lang(kk),:lang(fr),:lang(it),:lang(pl),:lang(pt),:lang(zh)) #t06{font-size:calc(166*var(--m))}.tall:is(:lang(kk),:lang(fr)) #t07{font-size:calc(146*var(--m))}}
 html:not(.tall):is(:lang(kk),:lang(zh)) .get .fine a{padding-inline:0}
+.tall:not(:lang(en)):not(:lang(ru)) .sub{text-wrap:balance}
