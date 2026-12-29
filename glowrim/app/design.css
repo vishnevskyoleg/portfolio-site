@@ -79,3 +79,30 @@ html:not(.tall) .first .ui{top:calc(100*var(--u))}
 @media(max-width:599px) and (max-height:640px){.g01{display:none}.tall .first .ui{top:10px}.tall #w01{top:7vh}}
 .ui{transition:opacity .25s,transform .25s,top .25s}
 @media(prefers-reduced-motion:reduce){.g01::after{animation:none}}
+/* 29.12: выбор из пяти языков */
+.langs{position:relative}
+.langs summary{min-width:44px;height:44px;display:flex;align-items:center;gap:6px;padding:0 4px;color:#fff;font:600 15px/1 Inter,sans-serif;text-shadow:0 1px 6px #0009;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary svg{width:12px;height:12px;stroke-width:1.8;transition:transform .18s}
+.langs[open] summary svg{transform:rotate(180deg)}
+.langs>div{position:absolute;right:-10px;top:48px;min-width:164px;padding:6px;border-radius:14px;background:#10131b}
+.ui .langs a{display:flex;align-items:center;justify-content:flex-start;height:44px;padding:0 14px;border-radius:9px;text-shadow:none;white-space:nowrap}
+.ui .langs a[aria-current]{color:#ff8a8e}
+@media(hover:hover){.ui .langs a:hover{background:#ffffff1f}}
+.tall .langs summary{height:48px}.tall .langs>div{top:52px;right:0}
+/* немецкий и испанский: точки и ударения над прописными не ложатся на строку выше */
+html:lang(de) .ttl,html:lang(es) .ttl{line-height:1}
+html:lang(de) .bento h3,html:lang(es) .bento h3{line-height:calc(var(--u)*82)}
+html:lang(de):not(.tall) #b22,html:lang(es):not(.tall) #b22,html:lang(ja):not(.tall) #b22{top:calc(258*var(--u))}
+html:not(.tall):is(:lang(de),:lang(es),:lang(ja)) #t06{left:calc(120*var(--u))}
+.tall:lang(de) #t06{font-size:calc(165*var(--m))}
+.tall:lang(ja) #t06{font-size:calc(180*var(--m))}
+.tall:lang(de) #t07,.tall:lang(ja) #t07{font-size:calc(190*var(--m))}
+/* японский: свои интервалы и перенос по фразам */
+html:lang(ja) .ttl{line-height:1.05}
+html:lang(ja) .sub{letter-spacing:0}
+html:lang(ja) :is(.sub,.fine,.who div,.b-txt p,.msg p span,.phone-note){word-break:auto-phrase;line-break:strict}
+html:lang(ja) .b-win b,html:lang(ja) .b-win i,html:lang(ja) .b-t1 p{letter-spacing:0}
+.tall:lang(de) #t22{font-size:min(calc(122*var(--m)),6.3vh)}
+.tall:lang(es) #t22{font-size:min(calc(118*var(--m)),6.3vh)}
+.tall:lang(ja) #t22{font-size:min(calc(126*var(--m)),6.3vh)}

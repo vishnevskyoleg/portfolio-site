@@ -1,6 +1,6 @@
 // Экран 21 «Что умеет». mountBento(el, t, {lang, still}) → {destroy}
 // t(key) отдает текст из словаря. still: true или «уменьшить движение» в системе: неподвижный кадр как в Figma.
-import { curve } from './curves.js';
+import { curve } from './curves.js?v=a3f6a63a8c';
 import { MODES, rng, value } from './blink.js';
 
 const A = new URL('./assets/', import.meta.url).href;
@@ -100,8 +100,9 @@ const STILL_ROWS = ['9488888888984849448484', '9999999999999999999999', '8787856
 const STILL = l => .976 * l.g;
 
 const title = (t, k, lang) => {
-  const w = String(t(k)).trim().split(/\s+/), n = BREAK[k]?.[lang];
-  return `<h3>${(n ? [w.slice(0, n), w.slice(n)] : [w]).map(l => `<span>${curve(l.join(' '), esc)}</span>`).join(' ')}</h3>`;
+  const s = String(t(k)).trim(), w = s.split(/\s+/), n = BREAK[k]?.[lang];
+  const rows = s.includes('\n') ? s.split('\n') : (n ? [w.slice(0, n), w.slice(n)] : [w]).map(l => l.join(' ')); // перенос строки может стоять в самом переводе
+  return `<h3>${rows.map(l => `<span>${curve(l, esc)}</span>`).join(' ')}</h3>`;
 };
 
 function html(t, lang) {

@@ -20,6 +20,15 @@
 /glowrim/ru/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+/glowrim/de/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/es/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/ja/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600

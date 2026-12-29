@@ -142,7 +142,13 @@ requestAnimationFrame(loop);
 
 // язык: остаемся на том же месте истории
 const where = () => { for (const f of films) { const p = scrollY - f.top; if (p >= 0 && p <= f.len + vh * .5) { const s = f.s.findLast(s => p >= s.a) || f.s[0]; return s.id + ':' + clamp((p - s.a) / (s.b - s.a)).toFixed(3); } } return ''; };
-$('.lang').addEventListener('click', e => { const w = where(); if (w && w !== '01:0.000') e.currentTarget.href = e.currentTarget.href.split('#')[0] + '#' + w; });
+document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', e => { const w = where(); if (w && w !== '01:0.000') e.currentTarget.href = e.currentTarget.href.split('#')[0] + '#' + w; }));
+// список языков закрывается по Esc, по нажатию мимо и при прокрутке
+const langs = $('.langs'), shut = () => { langs.open = false; };
+addEventListener('pointerdown', e => { if (!langs.contains(e.target)) shut(); });
+addEventListener('scroll', shut, { passive: true });
+langs.addEventListener('keydown', e => { if (e.key === 'Escape' && langs.open) { shut(); $('summary', langs).focus(); } });
+langs.addEventListener('focusout', e => { if (e.relatedTarget && !langs.contains(e.relatedTarget)) shut(); });
 export function go(id, k = 0) { for (const f of films) { const s = f.s.find(s => s.id === id); if (s) { scrollTo(0, f.top + s.a + k * (s.b - s.a)); return true; } } }
 const h = decodeURIComponent(location.hash.slice(1)).split(':'); if (h[1] !== undefined) { document.fonts.ready.then(() => { go(h[0], +h[1]); history.replaceState(null, '', location.pathname + location.search); }); }
 
@@ -158,7 +164,7 @@ const set = on => { snd.setAttribute('aria-pressed', on); snd.setAttribute('aria
 document.addEventListener('visibilitychange', () => { if (document.hidden && au && !au.paused) { au.pause(); set(false); } });
 
 // экран 21 делает отдельный модуль
-import(`../bento/bento.js`).then(m => m.mountBento($('#bento'), t, { lang: document.documentElement.lang, still: calm })).then(() => {  relayout(true); }).catch(() => {});
+import(`../bento/bento.js?v=e59a5d66f2`).then(m => m.mountBento($('#bento'), t, { lang: document.documentElement.lang, still: calm })).then(() => {  relayout(true); }).catch(() => {});
 if (window.ResizeObserver) new ResizeObserver(() => films.forEach(f => f.top = f.el.offsetTop)).observe($('#bento'));
 // фокус с клавиатуры: страница сама доезжает до экрана с этой ссылкой
 let tabAt = -1e9; addEventListener('keydown', e => { if (e.key === 'Tab') tabAt = performance.now(); }, true);
