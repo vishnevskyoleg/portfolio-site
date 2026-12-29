@@ -100,6 +100,8 @@ html:not(.tall):lang(de) #t06{left:calc(84*var(--u))}
 .tall:lang(de) #t06{font-size:calc(165*var(--m))}
 .tall:lang(ja) #t06{font-size:calc(180*var(--m))}
 .tall:lang(de) #t07,.tall:lang(ja) #t07{font-size:calc(190*var(--m))}
+/* узкое окно: слово не остается одно на второй строке */
+html:is(:lang(de),:lang(es),:lang(ja)) .bento h3{text-wrap:balance}
 /* японский: свои интервалы и перенос по фразам */
 html:lang(ja) .ttl{line-height:1.05}
 html:lang(ja) .sub{letter-spacing:0}
