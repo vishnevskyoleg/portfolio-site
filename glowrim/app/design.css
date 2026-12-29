@@ -99,7 +99,9 @@ html:not(.tall):lang(de) #t06{left:calc(84*var(--u))}
 @media(min-width:920px){html:lang(de) .b-t1 .b-txt{top:calc(var(--u)*400)}}
 .tall:lang(de) #t06{font-size:calc(165*var(--m))}
 .tall:lang(ja) #t06{font-size:calc(180*var(--m))}
-.tall:lang(de) #t07,.tall:lang(ja) #t07{font-size:calc(190*var(--m))}
+.tall:lang(de) #t07{font-size:calc(175*var(--m))}
+.tall:lang(ja) #t07{font-size:calc(190*var(--m))}
+@media(max-width:599px) and (max-height:700px){.tall:is(:lang(de),:lang(ja)) #t07{font-size:calc(160*var(--m))}}
 .fine .nb{white-space:nowrap}
 /* узкое окно: слово не остается одно на второй строке */
 html:is(:lang(de),:lang(es),:lang(ja)) .bento h3{text-wrap:balance}
