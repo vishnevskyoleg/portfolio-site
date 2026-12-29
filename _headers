@@ -29,6 +29,27 @@
 /glowrim/ja/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+/glowrim/kk/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/fr/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/it/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/pl/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/pt-br/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/zh-hans/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/glowrim/zh-hant/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
