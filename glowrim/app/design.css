@@ -145,7 +145,7 @@ html:is(:lang(kk),:lang(fr),:lang(it),:lang(pl),:lang(pt)) .b-txt p{text-wrap:ba
 html:lang(zh) .who div{text-wrap:balance;line-break:strict}
 .tall:lang(pl) #t22{font-size:min(calc(140*var(--m)),6.3vh)}
 html:is(:lang(kk),:lang(fr),:lang(it),:lang(pl),:lang(pt)) .who div{text-wrap:balance}
-/* низкое окно телефона: подпись в две строки не касается логотипа */
-@media (max-width:599px) and (max-height:600px){.tall:not(.phone-share) #w01{font-size:min(calc(900*var(--m)),41vh)}}
+/* низкое окно телефона: подпись и меню не касаются логотипа */
+@media (max-width:599px) and (max-height:600px){.tall #w01{top:calc(7vh + 12px)}.tall:not(.phone-share) #w01{font-size:min(calc(900*var(--m)),41vh)}}
 /* рваный верх букв в финальной сцене не срезается краем окна */
 html:not(.tall) #w20{margin-top:calc(14*var(--u))}
