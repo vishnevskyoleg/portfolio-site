@@ -57,7 +57,7 @@
   "features.clicks_go_straight_through": "ガーランド越しにクリック",
   "features.branches_fade_under_your_cursor": "ポインターの下の枝は薄く透けるので、クリックする場所が見えます。",
   "features.asks_for_nothing": "入力した文字は読まれる？",
-  "features.no_screen_or_keyboard_access": "Glowrimが見るのは、最後のキー入力からの経過時間だけ。文字は読み取りません。「入力監視」の許可も不要です。",
+  "features.no_screen_or_keyboard_access": "Glowrimが確認するのは、最後のキー入力からの経過時間です。文字は読み取りません。「入力監視」の許可も不要です。",
   "features.not_peeking": "見てないよ",
   "features.you": "あなた",
   "features.makes_way_for_zoom_teams": "通話中は？",
