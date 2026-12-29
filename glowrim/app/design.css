@@ -107,8 +107,8 @@ html:not(.tall):lang(de) #t06{left:calc(84*var(--u))}
 html:is(:lang(de),:lang(es),:lang(ja)) .bento h3{text-wrap:balance}
 /* японский: свои интервалы и перенос по фразам */
 html:lang(ja) .ttl{line-height:1.05}
-html:lang(ja) .sub{letter-spacing:0}
-html:lang(ja) :is(.sub,.fine,.who div,.b-txt p,.msg p span,.phone-note){word-break:auto-phrase;line-break:strict}
+html:lang(ja) .sub{letter-spacing:0;word-break:keep-all}
+html:lang(ja) :is(.fine,.who div,.b-txt p,.msg p span,.phone-note){word-break:auto-phrase;line-break:strict}
 html:lang(ja) .b-win b,html:lang(ja) .b-win i,html:lang(ja) .b-t1 p{letter-spacing:0}
 .tall:lang(de) #t22{font-size:min(calc(122*var(--m)),6.3vh)}
 .tall:lang(es) #t22{font-size:min(calc(118*var(--m)),6.3vh)}
