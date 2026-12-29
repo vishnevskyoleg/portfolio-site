@@ -5,5 +5,5 @@
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .word,.tall .word{font-family:Impact,sans-serif;color:transparent;height:.8em}
 .word{width:2.0670em}.tall .word{width:0.8930em}
-.word::before{content:"";position:absolute;inset:-.2em 0;background:url(../public/img/word.svg?v=1fb4d70b20) 0 0/100% 100% no-repeat}
-.tall .word::before{background-image:url(../public/img/word-tall.svg?v=b93e769085)}
+.word::before{content:"";position:absolute;inset:-.2em 0;background:url(../public/img/word.svg?v=fa5b6b5dee) 0 0/100% 100% no-repeat}
+.tall .word::before{background-image:url(../public/img/word-tall.svg?v=4f0e7fc659)}
