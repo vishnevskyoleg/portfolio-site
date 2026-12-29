@@ -92,9 +92,11 @@ html:not(.tall) .first .ui{top:calc(100*var(--u))}
 .tall .langs summary{height:48px}.tall .langs>div{top:52px;right:0}
 /* немецкий и испанский: точки и ударения над прописными не ложатся на строку выше */
 html:lang(de) .ttl,html:lang(es) .ttl{line-height:1}
-html:lang(de) .bento h3,html:lang(es) .bento h3{line-height:calc(var(--u)*82)}
 html:lang(de):not(.tall) #b22,html:lang(es):not(.tall) #b22,html:lang(ja):not(.tall) #b22{top:calc(258*var(--u))}
 html:not(.tall):is(:lang(de),:lang(es),:lang(ja)) #t06{left:calc(120*var(--u))}
+html:not(.tall):lang(de) #t06{left:calc(84*var(--u))}
+/* подпись первой плитки занимает две строки */
+@media(min-width:920px){html:lang(de) .b-t1 .b-txt{top:calc(var(--u)*400)}}
 .tall:lang(de) #t06{font-size:calc(165*var(--m))}
 .tall:lang(ja) #t06{font-size:calc(180*var(--m))}
 .tall:lang(de) #t07,.tall:lang(ja) #t07{font-size:calc(190*var(--m))}
