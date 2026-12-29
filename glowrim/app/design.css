@@ -145,3 +145,6 @@ html:is(:lang(kk),:lang(fr),:lang(it),:lang(pl),:lang(pt)) .b-txt p{text-wrap:ba
 html:lang(zh) .who div{text-wrap:balance;line-break:strict}
 .tall:lang(pl) #t22{font-size:min(calc(140*var(--m)),6.3vh)}
 html:is(:lang(kk),:lang(fr),:lang(it),:lang(pl),:lang(pt)) .who div{text-wrap:balance}
+/* логотип в две строки на телефоне: левый край и ширина как у текста и кнопок */
+.tall #w01{left:var(--side);translate:none}
+.phone-share.tall #w01{font-size:min(calc(1035*var(--m)),50vh)}
