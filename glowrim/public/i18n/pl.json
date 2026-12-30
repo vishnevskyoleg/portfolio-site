@@ -57,7 +57,7 @@
  "features.clicks_go_straight_through": "KLIKAJ PRZEZ LAMPKI",
  "features.branches_fade_under_your_cursor": "Pod kursorem gałązki bledną, więc widzisz, w co klikasz.",
  "features.asks_for_nothing": "CZYTA, CO PISZĘ?",
- "features.no_screen_or_keyboard_access": "Glowrim sprawdza czas od ostatniego naciśnięcia klawisza. Nie czyta tego, co piszesz. Nie musisz mu zezwalać na monitorowanie klawiatury.",
+ "features.no_screen_or_keyboard_access": "Glowrim sprawdza czas od ostatniego naciśnięcia klawisza. Nie czyta tego, co piszesz. Nie musisz włączać opcji „Monitorowanie wprowadzania”.",
  "features.not_peeking": "Nie podglądam",
  "features.you": "Ty",
  "features.makes_way_for_zoom_teams": "NA CALLU?",

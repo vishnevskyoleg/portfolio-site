@@ -86,7 +86,7 @@ a{color:inherit}
 /* Язык и звук. В макете их нет, поэтому прячутся, пока листаешь вниз */
 .ui{position:fixed;z-index:20;right:calc(53*var(--u));top:calc(34*var(--u));display:flex;gap:18px;align-items:center;transition:opacity .25s,transform .25s}
 .ui a,.ui button{min-width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;font:600 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;text-shadow:0 1px 6px #0009;padding:0 4px}
-.ui svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #0008)}.sound[aria-pressed=false] .wv{display:none}.sound[aria-pressed=true] .x{display:none}
+.ui svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #0008)}.sound:not(.on) .wv{display:none}.sound.on .x{display:none}
 .down .ui:not(:focus-within),.no-ui .ui:not(:focus-within){opacity:0;pointer-events:none;transform:translateY(-8px)}
 #bento{--bento-head:Inter;--bento-text:Inter;position:relative;z-index:2;background:var(--ink)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

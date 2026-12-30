@@ -160,7 +160,7 @@ snd.addEventListener('click', () => {
   if (!au) { au = new Audio(`${ROOT}public/sound.mp4`); au.loop = true; au.volume = .6; }
   const on = au.paused; if (on) au.play().catch(() => set(false)); else au.pause(); set(on);
 });
-const set = on => { snd.setAttribute('aria-pressed', on); snd.setAttribute('aria-label', t(on ? 'site.sound_off' : 'site.sound_on')); };
+const set = on => { snd.classList.toggle('on', on); snd.setAttribute('aria-label', t(on ? 'site.sound_off' : 'site.sound_on')); };
 document.addEventListener('visibilitychange', () => { if (document.hidden && au && !au.paused) { au.pause(); set(false); } });
 
 // экран 21 делает отдельный модуль

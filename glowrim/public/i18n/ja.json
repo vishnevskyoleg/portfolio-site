@@ -22,7 +22,7 @@
  "desktop.customer_churn_down_from_7": "顧客離脱率：7%から5%に改善",
  "desktop.warehouse_moved_in_november": "倉庫を11月に移転",
  "desktop.search": "検索",
- "chat.i_work_nights_do_it": "夜勤なんで。作ってくれたら画面のまわりにガーランドを飾るよ",
+ "chat.i_work_nights_do_it": "夜勤なんで。作ってくれたら画面のふちにガーランド飾ってあげる",
  "desktop.n": "ご",
  "desktop.neighbors": "ご近所さん",
  "desktop.greg_whose_snowmen": "健太：誰の雪だるま？",
@@ -90,7 +90,7 @@
  "features.warehouse_moved_in_n": "倉庫を11月にい",
  "features.calms_down_while_you_type": "入力中は\n控えめに",
  "features.after_3_seconds_of_typing": "入力が3秒続くと「呼吸」に切り替わります。",
- "features.christmas_lights_for_your_mac": "あなたのMacに",
+ "features.christmas_lights_for_your_mac": "いつものMacに",
  "features.six_garlands": "6種類のガーランド",
  "features.fir_spruce_and_cedar_some": "モミ、スプルース、シダー。雪をかぶった枝もあります。",
  "final.download_me_before_i_melt": "とけちゃう前にダウンロードしてね",
@@ -100,7 +100,7 @@
  "features.sent": "送信済み",
  "desktop.time_2220": "22:20",
  "site.title": "Glowrim – デスクトップを飾るクリスマスガーランド｜Mac・Windows 11",
- "site.description": "Macの画面のふちに、クリスマスのイルミネーションのように光るガーランドを飾る無料デスクトップアプリ。枝の上からでも、下のウインドウをそのままクリックできます。Windows 11版もあります。",
+ "site.description": "Macの画面のふちにクリスマスのイルミネーションを飾れる無料アプリ。光るガーランド越しに、下のウインドウをそのままクリックできます。Windows 11版もあります。",
  "site.controls": "サウンドと言語",
  "site.sound_on": "サウンドをオンにする",
  "site.sound_off": "サウンドをオフにする",
@@ -113,7 +113,7 @@
  "site.warn": "無料、12言語対応。",
  "site.warn_link": "クリックの手順",
  "site.warn_url": "https://github.com/vishnevskyoleg/glowrim#first-launch",
- "site.share": "ある夜、9階の窓の外に雪だるまが現れました。今では、画面のまわりにガーランドが飾られています。",
+ "site.share": "ある夜、9階の窓の外に雪だるまが現れました。今では、画面のふちにガーランドが飾られています。",
  "site.share_alt": "赤いGLOWRIMの文字。その後ろに、にんじんの鼻で赤いバケツをかぶった雪だるまの絵",
  "site.mac": "Mac",
  "site.win": "Windows 11",
@@ -126,5 +126,5 @@
  "site.manual": "このアドレスを手動でコピーしてください",
  "site.mobile_title": "とけちゃう前にリンクを送ってね",
  "features.mail": "今夜ごはんどう？",
- "features.message": "麺は持っていくね。ガーランドはよろしく。"
+ "features.message": "蕎麦は持っていくね。ガーランドはよろしく。"
 }

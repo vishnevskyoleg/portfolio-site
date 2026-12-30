@@ -57,7 +57,7 @@
  "features.clicks_go_straight_through": "隔著燈串照樣點",
  "features.branches_fade_under_your_cursor": "游標下的樹枝會變淡，要點的地方看得一清二楚。",
  "features.asks_for_nothing": "會偷看我打字嗎？",
- "features.no_screen_or_keyboard_access": "Glowrim 會檢查距離你上次按鍵過了多久，但不會讀取你輸入的文字。你也不用開啟「⁠輸⁠入⁠監⁠控⁠」。",
+ "features.no_screen_or_keyboard_access": "Glowrim 會檢查你上次按鍵後過了多久，但不會讀取你輸入的文字。你也不用開啟「⁠輸⁠入⁠監⁠控⁠」。",
  "features.not_peeking": "沒偷看",
  "features.you": "你",
  "features.makes_way_for_zoom_teams": "通話中？",
