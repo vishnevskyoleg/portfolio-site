@@ -1,20 +1,19 @@
 # Oleg Vishnevsky — Lovely&Friendly
 
-> Oleg Vishnevsky is an AI-driven Engineer, Digital Lead and Design Director with 20+ years in digital, based in Tbilisi, Georgia. He works as an art director and design director on product interfaces, product websites, design systems and brand identity, and builds AI pipelines and agent workflows, from analytics to production code. Lovely&Friendly (lovelyfriendly.com) is his personal site. Languages: English, Russian.
+> Oleg Vishnevsky is an AI-driven Design Engineer and Art Director. He designs and builds digital products. With 20+ years in design, he leads AI agents from the first concept to production code. Lovely&Friendly (lovelyfriendly.com) is his personal site. Languages: English, Russian.
 
 ## Profile
 
 - Name: Oleg Vishnevsky (Олег Вишневский)
-- Roles: AI-driven Engineer; Digital Lead; Design Director; Art Director; AI Expert; Expert in Visual & UX: UX Designer, UI Designer, Visual Designer, Product Designer, Web Designer, Design Systems Designer, Brand Identity Designer; AI Video Producer; AI Pipeline Developer; App Developer (iOS, Android, Desktop); AI Consultant & Trainer
+- Roles: AI-driven Design Engineer; Art Director
 - Markets: B2B and B2G
 - Experience: 20+ years in digital products, brands and user experience; working with AI since 2022, not only on the visual side
-- Location: Tbilisi, Georgia
 - Contact: vvvvishnevsky@gmail.com
 - Site: https://lovelyfriendly.com/ (English), https://lovelyfriendly.com/ru/ (Russian)
 
 ## In his words (from the site)
 
-- "With over twenty years in the game, I've been creating digital products, brands, and joyful user experiences that people actually love to interact with."
+- "I design and build digital products. With 20+ years in design, I now lead AI agents from the first concept to production code."
 - "Since 2022, I've been working with AI, and not only from the visual side. Today I work with agents on completely different tasks, from analytics to final development, in any field."
 
 ## What he does
@@ -60,6 +59,6 @@ CSS Winner, Awwwards, MarCom Awards, dotCOMM Awards, W3 Awards, AVA Digital Awar
 
 ## По-русски
 
-Я Олег Вишневский, AI-инженер и дизайн-директор из Тбилиси. Больше 20 лет работаю в digital. Проектирую интерфейсы, делаю сайты и дизайн-системы. С 2022 года работаю с AI, от аналитики до готового кода.
+Я Олег Вишневский, AI-driven Design Engineer и Art Director. Проектирую и создаю цифровые продукты. В дизайне больше 20 лет. Сейчас руковожу работой ИИ-агентов от первой идеи до готового кода.
 
 [Портфолио на русском](https://lovelyfriendly.com/ru/) · [Работы на Dribbble](https://dribbble.com/vishnevsky) · [Написать мне](mailto:vvvvishnevsky@gmail.com)
