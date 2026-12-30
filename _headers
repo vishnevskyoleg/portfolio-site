@@ -50,11 +50,11 @@
 /glowrim/zh-hant/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
-/glowrim/public/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/glowrim/public/img/*
+  Cache-Control: public, max-age=86400
 
-/glowrim/bento/assets/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/glowrim/public/fonts/*
+  Cache-Control: public, max-age=86400
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
